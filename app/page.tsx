@@ -53,7 +53,7 @@ export default function Home() {
               <p className="t-lead tapa__bajada">{persona.bajada}</p>
               <p className="tapa__cita">“{persona.cita}”</p>
             </div>
-            <Vinilo className="tapa__vinilo" />
+            <Vinilo className="tapa__vinilo" subtexto="LADO A" nombre="Luciano" velocidad="33 ⅓ RPM" />
           </div>
         </section>
 

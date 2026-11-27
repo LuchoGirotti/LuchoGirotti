@@ -4,6 +4,9 @@
 type Props = {
   className?: string;
   lado?: string;
+  nombre?: string;
+  subtexto?: string;
+  velocidad?: string;
   title?: string;
 };
 
@@ -14,7 +17,12 @@ const SURCOS = Array.from({ length: 30 }, (_, i) => C - 10.4 - i * 4.457);
 // 3 separaciones entre temas.
 const SEPARACIONES = [216.9, 184.2, 151.5];
 
-export default function Vinilo({ className, lado, title }: Props) {
+export default function Vinilo({ className, lado, nombre, subtexto, velocidad, title }: Props) {
+  const isSimpleSide = lado === "A" || lado === "B";
+  const mainNombre = nombre ?? (isSimpleSide ? undefined : lado);
+  const sub = subtexto ?? (isSimpleSide ? `LADO ${lado}` : undefined);
+  const rpm = velocidad ?? (mainNombre ? "33 ⅓ RPM" : undefined);
+
   return (
     <svg
       className={className}
@@ -32,20 +40,65 @@ export default function Vinilo({ className, lado, title }: Props) {
       {SEPARACIONES.map((r, i) => (
         <circle key={`s${i}`} cx={C} cy={C} r={r} fill="none" stroke="#2e2a2b" strokeWidth={4.46} />
       ))}
+
+      {/* Sello central rojo */}
       <circle cx={C} cy={C} r={104} fill="#ec1c24" />
-      {lado ? (
+      {/* Anillos concéntricos sutiles del sello */}
+      <circle cx={C} cy={C} r={96} fill="none" stroke="#231f20" strokeWidth={0.75} opacity={0.3} />
+      <circle cx={C} cy={C} r={32} fill="none" stroke="#231f20" strokeWidth={0.5} opacity={0.2} />
+
+      {/* Indicador de lado (ej: LADO A / LADO B) */}
+      {sub ? (
         <text
           x={C}
-          y={C - 40}
+          y={C - 44}
           textAnchor="middle"
           fontFamily="IBM Plex Mono, monospace"
           fontWeight={500}
-          fontSize={20}
+          fontSize={10.5}
+          letterSpacing="0.22em"
           fill="#231f20"
+          opacity={0.8}
         >
-          {lado}
+          {sub}
         </text>
       ) : null}
+
+      {/* Nombre en el sello (Luciano / Lucho) */}
+      {mainNombre ? (
+        <text
+          x={C}
+          y={sub ? C - 16 : C - 25}
+          textAnchor="middle"
+          fontFamily="Libre Baskerville, Georgia, serif"
+          fontStyle="italic"
+          fontWeight={700}
+          fontSize={22}
+          fill="#231f20"
+        >
+          {mainNombre}
+        </text>
+      ) : null}
+
+      {/* Detalle inferior de velocidad */}
+      {rpm ? (
+        <text
+          x={C}
+          y={C + 38}
+          textAnchor="middle"
+          fontFamily="IBM Plex Mono, monospace"
+          fontWeight={400}
+          fontSize={9.5}
+          letterSpacing="0.15em"
+          fill="#231f20"
+          opacity={0.65}
+        >
+          {rpm}
+        </text>
+      ) : null}
+
+      {/* Anillo del centro y orificio para el eje */}
+      <circle cx={C} cy={C} r={9} fill="none" stroke="#231f20" strokeWidth={0.75} opacity={0.35} />
       <circle cx={C} cy={C} r={6.7} fill="#2e2a2b" />
     </svg>
   );
