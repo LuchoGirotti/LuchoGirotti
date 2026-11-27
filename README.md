@@ -2,17 +2,9 @@
 
 Portfolio personal de Luciano «Lucho» Girotti. Hecho en Next.js (App Router) + TypeScript.
 
-La web es un disco: **Lado A** (lo que hago: Sirena AI y webs) y **Lado B** (Lucho: música, lo que escucho, lo demás).
+La web es un disco: **Lado A** (Luciano: Sirena AI y webs) y **Lado B** (Lucho: música, lo que escucho, lo demás).
 
 https://luchogirotti.vercel.app.
-
-## Publicarlo (Vercel)
-
-1. Entrá a https://vercel.com con tu cuenta de GitHub → **Add New → Project** → elegí el repo.
-2. Dejá todo como viene y tocá **Deploy**.
-3. Para que "Lo que escucho" muestre tu último tema en vivo: pedí una API key gratis en https://www.last.fm/api/account/create y agregala en Vercel → Settings → Environment Variables como `LASTFM_API_KEY`. Para probarlo local, copiá `.env.example` a `.env.local` y pegala ahí.
-
-Sin la key la sección funciona igual: muestra un link a tu perfil de Last.fm.
 
 ## Cómo editar el contenido
 
